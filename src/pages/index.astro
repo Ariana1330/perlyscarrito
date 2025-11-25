@@ -1,0 +1,282 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+import '../styles/estilos.css';
+import Footer from '../components/footer.astro';
+---
+<Layout>
+
+  <!-- Hero principal -->
+  <header class="hero relative h-[450px] overflow-hidden" id="inicio">
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+      <img src="/img/perlys.jpg" alt="Moda Infantil" class="w-full h-full object-cover filter brightness-85">
+    </div>
+
+    <div class="hero-content relative text-center mx-auto max-w-lg z-10 text-pink-700 pt-[140px]">
+      <h1 class="text-4xl md:text-5xl font-bold">Perly's</h1>
+      <h2 class="text-xl md:text-2xl">Moda actualizada para niñas</h2>
+      <p class="text-base md:text-lg">Todo lo que buscas en un solo lugar</p>
+      <a href="#productos" class="inline-block mt-3 bg-pink-600 text-white py-2 px-5 rounded-full hover:bg-pink-700 transition-colors">
+        Ver productos
+      </a>
+    </div>
+  </header>
+
+  <!-- Sección de productos -->
+  <section id="productos" class="productos text-center py-10 bg-pink-50">
+    <h2 class="text-2xl md:text-3xl font-semibold text-pink-700 mb-8">✨ Top Productos de Perly's ✨</h2>
+    <div class="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+
+      <!-- Producto 1 -->
+      <div class="card shadow-lg rounded-2xl overflow-hidden h-full">
+        <video autoplay muted loop playsinline class="w-full h-64 object-cover">
+          <source src="/img/video.mp4" type="video/mp4">
+        </video>
+        <div class="p-4 text-left">
+          <h3 class="font-semibold text-lg">Vestido Casual</h3>
+          <p class="text-pink-600 font-bold">S/85.00</p>
+          <button 
+            class="add-to-cart mt-2 bg-pink-600 text-white py-1 px-4 rounded-full hover:bg-pink-700 transition-colors"
+            data-id="1"
+            data-name="Vestido Casual"
+            data-price="85.00"
+            data-image="/img/video.mp4">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="card shadow-lg rounded-2xl overflow-hidden h-full">
+        <img src="/img/Pantalon.jpeg" class="w-full h-64 object-cover" alt="Pantalones">
+        <div class="p-4 text-left">
+          <h3 class="font-semibold text-lg">Pantalones</h3>
+          <p class="text-pink-600 font-bold">S/60.00</p>
+          <button 
+            class="add-to-cart mt-2 bg-pink-600 text-white py-1 px-4 rounded-full hover:bg-pink-700 transition-colors"
+            data-id="2"
+            data-name="Pantalones"
+            data-price="60.00"
+            data-image="/img/Pantalon.jpeg">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="card shadow-lg rounded-2xl overflow-hidden h-full">
+        <img src="/img/Panty.jpeg" class="w-full h-64 object-cover" alt="Panty">
+        <div class="p-4 text-left">
+          <h3 class="font-semibold text-lg">Panty</h3>
+          <p class="text-pink-600 font-bold">S/15.00</p>
+          <button 
+            class="add-to-cart mt-2 bg-pink-600 text-white py-1 px-4 rounded-full hover:bg-pink-700 transition-colors"
+            data-id="3"
+            data-name="Panty"
+            data-price="15.00"
+            data-image="/img/Panty.jpeg">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="card shadow-lg rounded-2xl overflow-hidden h-full">
+        <img src="/img/Polos.jpeg" class="w-full h-64 object-cover" alt="Polos">
+        <div class="p-4 text-left">
+          <h3 class="font-semibold text-lg">Polos</h3>
+          <p class="text-pink-600 font-bold">S/10.00</p>
+          <button 
+            class="add-to-cart mt-2 bg-pink-600 text-white py-1 px-4 rounded-full hover:bg-pink-700 transition-colors"
+            data-id="4"
+            data-name="Polos"
+            data-price="10.00"
+            data-image="/img/Polos.jpeg">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+
+      <!-- Producto 5 -->
+      <div class="card shadow-lg rounded-2xl overflow-hidden h-full">
+        <img src="/img/Vestido manga larga.jpeg" class="w-full h-64 object-cover" alt="Vestido Manga Larga">
+        <div class="p-4 text-left">
+          <h3 class="font-semibold text-lg">Vestido Manga Larga Jean</h3>
+          <p class="text-pink-600 font-bold">S/45.00</p>
+          <button 
+            class="add-to-cart mt-2 bg-pink-600 text-white py-1 px-4 rounded-full hover:bg-pink-700 transition-colors"
+            data-id="5"
+            data-name="Vestido Manga Larga Jean"
+            data-price="45.00"
+            data-image="/img/Vestido manga larga.jpeg">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+
+      <!-- Producto 6 -->
+      <div class="card shadow-lg rounded-2xl overflow-hidden h-full">
+        <img src="/img/Vestido.jpeg" class="w-full h-64 object-cover" alt="Vestido Manga Corta">
+        <div class="p-4 text-left">
+          <h3 class="font-semibold text-lg">Vestido Manga Corta</h3>
+          <p class="text-pink-600 font-bold">S/45.00</p>
+          <button 
+            class="add-to-cart mt-2 bg-pink-600 text-white py-1 px-4 rounded-full hover:bg-pink-700 transition-colors"
+            data-id="6"
+            data-name="Vestido Manga Corta"
+            data-price="45.00"
+            data-image="/img/Vestido.jpeg">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Notificación flotante -->
+  <div id="notification" class="fixed top-20 right-5 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg hidden z-50 transition-all">
+    ✓ Producto agregado al carrito
+  </div>
+
+  <!-- Carrito flotante -->
+  <div id="cart" class="fixed top-20 right-5 w-80 bg-white shadow-lg p-4 rounded hidden z-50">
+    <h3 class="text-lg font-bold mb-2">Carrito</h3>
+    <div id="cart-items-float" class="space-y-2 max-h-64 overflow-y-auto"></div>
+    <div class="mt-4 font-semibold">Total: S/<span id="cart-total-float">0.00</span></div>
+    <div class="flex gap-2 mt-3">
+      <button id="close-cart" class="flex-1 bg-red-500 text-white py-1 rounded hover:bg-red-600 transition-colors">
+        Cerrar
+      </button>
+      <a href="/carrito" class="flex-1 bg-pink-600 text-white py-1 rounded hover:bg-pink-700 transition-colors text-center">
+        Ver carrito
+      </a>
+    </div>
+  </div>
+
+  <!-- Botón flotante para abrir el carrito -->
+  <button id="open-cart" class="fixed bottom-5 right-5 bg-pink-600 text-white p-3 rounded-full shadow-lg hover:bg-pink-700 transition-colors z-40">
+    🛒
+  </button>
+
+  <!-- Promoción -->
+  <section class="promo text-center py-10 bg-purple-100 text-purple-800">
+    <h2 class="text-2xl font-semibold">🌸 20% de descuento en tu primer pedido 🌸</h2>
+    <p class="mt-2">¡Aprovecha nuestra promoción especial y vístelas con ternura y estilo!</p>
+    <a href="/pedidos" class="inline-block mt-3 bg-pink-600 text-white py-2 px-5 rounded-full hover:bg-pink-700 transition-colors">
+      Pedir ahora
+    </a>
+  </section>
+
+<Footer />
+
+</Layout>
+
+<script>
+  // Funciones del carrito
+  function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    // Disparar evento para actualizar el contador
+    window.dispatchEvent(new Event('cartUpdated'));
+  }
+
+  function addToCart(product) {
+    let cart = getCart();
+    const existingItem = cart.find(item => item.id === product.id);
+
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
+
+    saveCart(cart);
+    showNotification();
+    updateFloatCart();
+  }
+
+  function showNotification() {
+    const notification = document.getElementById('notification');
+    if (notification) {
+      notification.classList.remove('hidden');
+      setTimeout(() => {
+        notification.classList.add('hidden');
+      }, 2000);
+    }
+  }
+
+  function calculateTotal(cart) {
+    return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+  }
+
+  function updateFloatCart() {
+    const cart = getCart();
+    const cartItemsFloat = document.getElementById('cart-items-float');
+    const cartTotalFloat = document.getElementById('cart-total-float');
+
+    if (!cartItemsFloat) return;
+
+    if (cart.length === 0) {
+      cartItemsFloat.innerHTML = '<p class="text-gray-500 text-sm">El carrito está vacío</p>';
+      if (cartTotalFloat) cartTotalFloat.textContent = '0.00';
+      return;
+    }
+
+    cartItemsFloat.innerHTML = cart.map(item => `
+      <div class="flex items-center gap-2 text-sm border-b pb-2">
+        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded">
+        <div class="flex-grow">
+          <p class="font-semibold text-xs">${item.name}</p>
+          <p class="text-pink-600">S/${item.price} x ${item.quantity}</p>
+        </div>
+      </div>
+    `).join('');
+
+    const total = calculateTotal(cart);
+    if (cartTotalFloat) cartTotalFloat.textContent = total.toFixed(2);
+  }
+
+  // Agregar event listeners a todos los botones
+  document.addEventListener('DOMContentLoaded', () => {
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        const btn = e.currentTarget as HTMLButtonElement;
+        const product = {
+          id: btn.dataset.id || '',
+          name: btn.dataset.name || '',
+          price: parseFloat(btn.dataset.price || '0'),
+          image: btn.dataset.image || ''
+        };
+        
+        addToCart(product);
+      });
+    });
+
+    // Botones del carrito flotante
+    const openCartBtn = document.getElementById('open-cart');
+    const closeCartBtn = document.getElementById('close-cart');
+    const cartFloat = document.getElementById('cart');
+
+    if (openCartBtn && cartFloat) {
+      openCartBtn.addEventListener('click', () => {
+        cartFloat.classList.toggle('hidden');
+        updateFloatCart();
+      });
+    }
+
+    if (closeCartBtn && cartFloat) {
+      closeCartBtn.addEventListener('click', () => {
+        cartFloat.classList.add('hidden');
+      });
+    }
+
+    // Actualizar carrito flotante al cargar
+    updateFloatCart();
+  });
+</script>

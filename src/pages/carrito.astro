@@ -1,0 +1,258 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/estilos.css';
+import Footer from '../components/footer.astro';
+---
+
+<Layout>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
+<main style="padding-top: 70px;"></main>
+<main class="nosotros">
+
+  <!-- Hero Section -->
+    <!-- Header del carrito -->
+      <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-pink-700">🛒 Mi Carrito</h1>
+        <p class="text-gray-600 mt-2">Revisa tus productos antes de realizar el pedido</p>
+      </div>
+  </section>
+
+<Layout>
+  <div class="min-h-screen bg-pink-50 py-10">
+    <div class="container mx-auto px-4 max-w-5xl">
+
+      <!-- Contenedor del carrito -->
+      <div id="cart-container" class="bg-white rounded-2xl shadow-lg p-6">
+        
+        <!-- Carrito vacío (se muestra si no hay productos) -->
+        <div id="empty-cart" class="text-center py-16 hidden">
+          <div class="text-6xl mb-4">🛍️</div>
+          <h2 class="text-2xl font-semibold text-gray-700 mb-2">Tu carrito está vacío</h2>
+          <p class="text-gray-500 mb-6">¡Agrega productos para comenzar tu compra!</p>
+          <a href="/" class="inline-block bg-pink-600 text-white py-2 px-6 rounded-full hover:bg-pink-700 transition-colors">
+            Ver productos
+          </a>
+        </div>
+
+        <!-- Lista de productos del carrito -->
+        <div id="cart-items" class="space-y-4">
+          <!-- Los productos se cargarán aquí dinámicamente -->
+        </div>
+
+        <!-- Resumen del carrito -->
+        <div id="cart-summary" class="hidden mt-8 pt-6 border-t border-gray-200">
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-lg font-semibold">Subtotal:</span>
+            <span class="text-lg font-bold text-pink-600">S/<span id="cart-subtotal">0.00</span></span>
+          </div>
+          <div class="flex justify-between items-center mb-6">
+            <span class="text-xl font-bold">Total:</span>
+            <span class="text-2xl font-bold text-pink-700">S/<span id="cart-total">0.00</span></span>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button 
+              id="clear-cart"
+              class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-full hover:bg-gray-300 transition-colors font-semibold">
+              Vaciar carrito
+            </button>
+            <a 
+              href="/pedidos"
+              class="flex-1 bg-pink-600 text-white py-3 px-6 rounded-full hover:bg-pink-700 transition-colors font-semibold text-center">
+              Realizar pedido
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botón para seguir comprando -->
+      <div class="text-center mt-6">
+        <a href="/" class="text-pink-600 hover:text-pink-700 font-semibold">
+          ← Seguir comprando
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <Footer />
+</Layout>
+
+<script>
+  // Funciones del carrito
+  function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('cartUpdated'));
+  }
+
+  function updateQuantity(productId, newQuantity) {
+    let cart = getCart();
+    const item = cart.find(item => item.id === productId);
+    
+    if (item) {
+      if (newQuantity <= 0) {
+        cart = cart.filter(item => item.id !== productId);
+      } else {
+        item.quantity = newQuantity;
+      }
+      saveCart(cart);
+      renderCart();
+    }
+  }
+
+  function removeItem(productId) {
+    let cart = getCart();
+    cart = cart.filter(item => item.id !== productId);
+    saveCart(cart);
+    renderCart();
+  }
+
+  function clearCart() {
+    if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+      localStorage.removeItem('cart');
+      window.dispatchEvent(new Event('cartUpdated'));
+      renderCart();
+    }
+  }
+
+  function calculateTotal(cart) {
+    return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+  }
+
+  function renderCart() {
+    const cart = getCart();
+    const cartItemsContainer = document.getElementById('cart-items');
+    const emptyCart = document.getElementById('empty-cart');
+    const cartSummary = document.getElementById('cart-summary');
+    const subtotalElement = document.getElementById('cart-subtotal');
+    const totalElement = document.getElementById('cart-total');
+
+    if (!cartItemsContainer) return;
+
+    // Si el carrito está vacío
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = '';
+      emptyCart?.classList.remove('hidden');
+      cartSummary?.classList.add('hidden');
+      return;
+    }
+
+    // Mostrar productos
+    emptyCart?.classList.add('hidden');
+    cartSummary?.classList.remove('hidden');
+
+    cartItemsContainer.innerHTML = cart.map(item => `
+      <div class="flex flex-col sm:flex-row items-center gap-4 p-4 border border-gray-200 rounded-xl hover:shadow-md transition-shadow" data-item-id="${item.id}">
+        
+        <!-- Imagen del producto -->
+        <div class="w-24 h-24 flex-shrink-0">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover rounded-lg">
+        </div>
+
+        <!-- Info del producto -->
+        <div class="flex-grow text-center sm:text-left">
+          <h3 class="font-semibold text-lg">${item.name}</h3>
+          <p class="text-pink-600 font-bold">S/${item.price.toFixed(2)}</p>
+        </div>
+
+        <!-- Controles de cantidad -->
+        <div class="flex items-center gap-3">
+          <button 
+            class="decrease-btn w-8 h-8 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors font-bold"
+            data-id="${item.id}"
+            data-quantity="${item.quantity}">
+            -
+          </button>
+          <span class="w-8 text-center font-semibold">${item.quantity}</span>
+          <button 
+            class="increase-btn w-8 h-8 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors font-bold"
+            data-id="${item.id}"
+            data-quantity="${item.quantity}">
+            +
+          </button>
+        </div>
+
+        <!-- Subtotal y botón eliminar -->
+        <div class="flex items-center gap-4">
+          <span class="font-bold text-pink-700">S/${(item.price * item.quantity).toFixed(2)}</span>
+          <button 
+            class="remove-btn text-red-500 hover:text-red-700 transition-colors p-2"
+            data-id="${item.id}">
+            🗑️
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    // Agregar event listeners a los botones
+    document.querySelectorAll('.decrease-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLButtonElement;
+        const id = target.dataset.id || '';
+        const currentQty = parseInt(target.dataset.quantity || '1');
+        updateQuantity(id, currentQty - 1);
+      });
+    });
+
+    document.querySelectorAll('.increase-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLButtonElement;
+        const id = target.dataset.id || '';
+        const currentQty = parseInt(target.dataset.quantity || '1');
+        updateQuantity(id, currentQty + 1);
+      });
+    });
+
+    document.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = e.currentTarget as HTMLButtonElement;
+        const id = target.dataset.id || '';
+        removeItem(id);
+      });
+    });
+
+    // Actualizar totales
+    const total = calculateTotal(cart);
+    if (subtotalElement) subtotalElement.textContent = total.toFixed(2);
+    if (totalElement) totalElement.textContent = total.toFixed(2);
+  }
+
+  // Event listeners
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCart();
+
+    const clearCartBtn = document.getElementById('clear-cart');
+    if (clearCartBtn) {
+      clearCartBtn.addEventListener('click', clearCart);
+    }
+  });
+
+  // Escuchar cambios en el carrito
+  window.addEventListener('cartUpdated', renderCart);
+</script>
+
+<style>
+  /* Animaciones suaves */
+  #cart-items > div {
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
